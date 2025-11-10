@@ -1,0 +1,20 @@
+---
+
+- name: Install nginx
+  apt:
+    name: nginx
+    state: present
+
+- name: Start and enable Nginx
+  systemd:
+    name: nginx
+    enabled: yes
+    state: started
+
+- name: Copy Nginx default site configuration
+  file:
+    path: /var/ww/html
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'

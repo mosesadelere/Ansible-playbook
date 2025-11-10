@@ -1,0 +1,7 @@
+---
+
+- name: Add authorized public key for remote user
+  authorized_key:
+    user: ubuntu
+    state: present
+    key: "{{ lookup('file', 'authorized_key.pub') }}"
